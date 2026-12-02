@@ -54,7 +54,7 @@ export default function Home() {
       <section className="relative overflow-hidden">
         <div className="relative mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-[1.25fr_1fr]">
           <div>
-            <p className="label-mono animate-fade-up">Full Stack Engineer · AI · SAP HANA</p>
+            <p className="label-mono animate-fade-up"> AI/LLM Engineer · Full Stack Developer · SAP HANA.</p>
 
             <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.75rem,7vw,6rem)] font-extrabold leading-[1] tracking-tight text-ink">
               <span className="rise-line"><b>Syed</b></span>
