@@ -361,3 +361,14 @@ h3 {
     transition: none;
   }
 }
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 4rem; /* sticky navbar ki height (h-16) */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

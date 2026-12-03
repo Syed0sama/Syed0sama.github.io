@@ -1,22 +1,46 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
 import Home from './pages/Home'
 import Education from './pages/Education'
 import Experience from './pages/Experience'
 import Projects from './pages/Projects'
 import Skills from './pages/Skills'
 import Resume from './pages/Resume'
+import Contact from './pages/Contact'
 import NetworkBackground from './components/NetworkBackground'
 import './App.css'
 
-const links: { to: string; label: string; end?: boolean }[] = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/education', label: 'Education' },
-  { to: '/experience', label: 'Experience' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/skills', label: 'Skills' },
-  { to: '/resume', label: 'Resume' },
+const links = [
+  { id: 'home', label: 'Home' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'resume', label: 'Resume' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
 ]
+const sectionIds = links.map((l) => l.id)
+
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState(ids[0])
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id)
+        })
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    )
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [ids])
+
+  return active
+}
 
 function ThemeToggle() {
   const toggle = () => {
@@ -47,26 +71,26 @@ function ThemeToggle() {
 
 function Navbar() {
   const [open, setOpen] = useState(false)
+  const active = useActiveSection(sectionIds)
 
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `nav-link ${isActive ? 'active' : ''}`
+  const linkClass = (id: string) => `nav-link ${active === id ? 'active' : ''}`
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_78%,transparent)] backdrop-blur-xl">
       <nav className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
-        <NavLink
-          to="/"
+        <a
+          href="#home"
           className="font-display text-lg font-bold text-ink"
           onClick={() => setOpen(false)}
         >
           Osama
-        </NavLink>
+        </a>
 
         <div className="ml-auto hidden items-center gap-1 md:flex">
-          {links.map(({ to, label, end }) => (
-            <NavLink key={to} to={to} className={linkClass} end={end}>
+          {links.map(({ id, label }) => (
+            <a key={id} href={`#${id}`} className={linkClass(id)}>
               {label}
-            </NavLink>
+            </a>
           ))}
           <span className="ml-3">
             <ThemeToggle />
@@ -90,16 +114,15 @@ function Navbar() {
       {open && (
         <div className="border-t border-[var(--line)] bg-[var(--bg)] px-4 py-3 md:hidden">
           <div className="flex flex-col gap-1">
-            {links.map(({ to, label, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                className={linkClass}
-                end={end}
+            {links.map(({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={linkClass(id)}
                 onClick={() => setOpen(false)}
               >
                 {label}
-              </NavLink>
+              </a>
             ))}
           </div>
         </div>
@@ -119,33 +142,34 @@ export default function App() {
   }, [])
 
   return (
-    <BrowserRouter>
-      <div className="tech-bg min-h-screen text-ink">
-        <NetworkBackground />
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/education" element={<Education />} />
-          <Route path="/experience" element={<Experience />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/skills" element={<Skills />} />
-          <Route path="/resume" element={<Resume />} />
-        </Routes>
-        <footer className="mt-16 border-t border-[var(--line)]">
-          <div className="mx-auto flex max-w-6xl flex-col items-start gap-2 px-4 py-8 sm:flex-row sm:items-center sm:gap-4">
-            <span className="font-mono text-xs text-mute">
-              © {new Date().getFullYear()} Syed Muhammad Osama
-            </span>
-            <span className="hidden text-mute sm:inline">/</span>
-            <a
-              href="mailto:syedmuhammadosama581@gmail.com"
-              className="font-mono text-xs text-mute transition-colors hover:text-signal"
-            >
-              syedmuhammadosama581@gmail.com
-            </a>
-          </div>
-        </footer>
-      </div>
-    </BrowserRouter>
+    <div className="tech-bg min-h-screen text-ink">
+      <NetworkBackground />
+      <Navbar />
+
+      <main id="main">
+        <section id="home"><Home /></section>
+        <section id="experience"><Experience /></section>
+        <section id="projects"><Projects /></section>
+        <section id="skills"><Skills /></section>
+        <section id="resume"><Resume /></section>
+        <section id="education"><Education /></section>
+        <section id="contact"><Contact /></section>
+      </main>
+
+      <footer className="mt-16 border-t border-[var(--line)]">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-2 px-4 py-8 sm:flex-row sm:items-center sm:gap-4">
+          <span className="font-mono text-xs text-mute">
+            © {new Date().getFullYear()} Syed Muhammad Osama
+          </span>
+          <span className="hidden text-mute sm:inline">/</span>
+          <a
+            href="mailto:syedmuhammadosama581@gmail.com"
+            className="font-mono text-xs text-mute transition-colors hover:text-signal"
+          >
+            syedosama478@gmail.com
+          </a>
+        </div>
+      </footer>
+    </div>
   )
 }

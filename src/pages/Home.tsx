@@ -49,7 +49,7 @@ function TypedRoles() {
 
 export default function Home() {
   return (
-    <main id="main">
+    <div>
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="relative mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-[1.25fr_1fr]">
@@ -71,60 +71,60 @@ export default function Home() {
               Building scalable web systems, local AI assistants, and enterprise data solutions from React & Node to SAP HANA.
             </p>
 
-          <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3">
-            <a href="/Syed Muhammad Osama.pdf" className="btn-primary">
-              Download Resume
-            </a>
-            <a href="mailto:syedosama478@@gmail.com" className="btn-ghost">
-              Contact Me
-            </a>
-          </div>
+            <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3">
+              <a href="/Syed Muhammad Osama.pdf" className="btn-primary">
+                Download Resume
+              </a>
+              <a href="mailto:syedosama478@gmail.com" className="btn-ghost">
+                Contact Me
+              </a>
+            </div>
 
-          <div className="animate-fade-up-delay-3 mt-10 flex flex-wrap items-center gap-3">
-            <a
-              href="https://www.linkedin.com/in/syed-osama-4253ba245/"
-              target="_blank"
-              rel="noreferrer"
-              className="social-icon"
-              aria-label="LinkedIn"
-            >
-              <FaLinkedinIn size={18} />
-            </a>
-            <a
-              href="https://www.facebook.com/syed.osama.5872"
-              target="_blank"
-              rel="noreferrer"
-              className="social-icon"
-              aria-label="Facebook"
-            >
-              <FaFacebookF size={18} />
-            </a>
-            <a
-              href="https://github.com/Syed0sama/"
-              target="_blank"
-              rel="noreferrer"
-              className="social-icon"
-              aria-label="GitHub"
-            >
-              <FaGithub size={18} />
-            </a>
-            <a
-              href="mailto:syedosama478@gmail.com"
-              className="social-icon"
-              aria-label="Email"
-            >
-              <HiOutlineMail size={18} />
-            </a>
-            <a
-              href="https://wa.me/+923255433729"
-              target="_blank"
-              rel="noreferrer"
-              className="social-icon"
-              aria-label="WhatsApp"
-            >
-              <FaWhatsapp size={18} />
-            </a>
-          </div>
+            <div className="animate-fade-up-delay-3 mt-10 flex flex-wrap items-center gap-3">
+              <a
+                href="https://www.linkedin.com/in/syed-osama-4253ba245/"
+                target="_blank"
+                rel="noreferrer"
+                className="social-icon"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedinIn size={18} />
+              </a>
+              <a
+                href="https://www.facebook.com/syed.osama.5872"
+                target="_blank"
+                rel="noreferrer"
+                className="social-icon"
+                aria-label="Facebook"
+              >
+                <FaFacebookF size={18} />
+              </a>
+              <a
+                href="https://github.com/Syed0sama/"
+                target="_blank"
+                rel="noreferrer"
+                className="social-icon"
+                aria-label="GitHub"
+              >
+                <FaGithub size={18} />
+              </a>
+              <a
+                href="mailto:syedosama478@gmail.com"
+                className="social-icon"
+                aria-label="Email"
+              >
+                <HiOutlineMail size={18} />
+              </a>
+              <a
+                href="https://wa.me/+923255433729"
+                target="_blank"
+                rel="noreferrer"
+                className="social-icon"
+                aria-label="WhatsApp"
+              >
+                <FaWhatsapp size={18} />
+              </a>
+            </div>
           </div>
 
           <div className="animate-fade-up-delay-2 w-full">
@@ -134,8 +134,7 @@ export default function Home() {
       </section>
 
       {/* Objective */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <section id="objective" className="mx-auto max-w-6xl px-4 py-16"></section>
+      <section id="objective" className="mx-auto max-w-6xl px-4 py-16">
         <div className="panel p-6 sm:p-8">
           <div className="scan-overlay" aria-hidden />
           <p className="label-mono">Objective</p>
@@ -165,6 +164,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
